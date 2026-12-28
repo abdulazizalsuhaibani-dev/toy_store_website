@@ -17,18 +17,17 @@
       <span class="hb-card__badge hb-badge" style="background:{{ p.badge_color }}">{% badge_label p %}</span>
     {% endif %}
   </a>
+  {# Outside the hidden photo link, so a screen reader hears the age too. #}
+  {% include 'includes/age_mark.html' with toy=p %}
   <div class="hb-card__body">
-    <a class="hb-card__name" href="{% url 'product' p.slug %}">{% label p %}</a>
-    <div class="hb-card__meta">
-      <span class="hb-chip">{{ t.ages }} <span class="hb-keep-ltr">{{ p.age_label }}</span></span>
-      {% if p.review_count %}<span>★ {{ p.rating }} ({{ p.review_count }})</span>{% endif %}
-    </div>
+    <a class="hb-card__name" href="{% url 'product' p.slug %}"><bdi>{% label p %}</bdi></a>
+    {% if p.review_count %}<div class="hb-card__meta">★ {{ p.rating }} ({{ p.review_count }})</div>{% endif %}
     <div class="hb-card__foot">
       <span class="hb-price">{% money p.pprice %}</span>
       {% if p.in_stock %}
         <form method="post" action="{% url 'cart-add' p.pk %}">
           {% csrf_token %}
-          <button type="submit" class="hb-add" aria-label="{{ t.add }} — {% label p %}">+</button>
+          <button type="submit" class="hb-add" aria-label="{{ t.add }}: {% label p %}">{% icon "plus" 22 %}</button>
         </form>
       {% else %}
         <span class="hb-small hb-muted">{{ t.outOfStock }}</span>

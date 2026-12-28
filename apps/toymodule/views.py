@@ -314,6 +314,15 @@ def product_detail(request, slug):
     )
 
 
+def _suggestions(request):
+    """The suggested words that find a toy here, so no pill leads to nothing."""
+    return [
+        word
+        for word in _t(request)["searchSuggestions"].split()
+        if Product.objects.filter(Q(pname__icontains=word) | Q(pname_ar__icontains=word)).exists()
+    ]
+
+
 def search(request):
     products, state = _catalogue(request)
     cat_slug = request.GET.get("cat") or ""
@@ -331,8 +340,7 @@ def search(request):
             "page_obj": page,
             "categories": categories,
             "cat": cat_slug,
-            # Words that match the seeded toys by name in each language.
-            "suggestions": _t(request)["searchSuggestions"].split(),
+            "suggestions": _suggestions(request),
             **state,
         },
     )

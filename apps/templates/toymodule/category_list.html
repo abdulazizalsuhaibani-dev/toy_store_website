@@ -14,7 +14,7 @@
   <div style="display:grid;gap:16px">
     {% for category in categories %}
       <div class="hb-line">
-        <span aria-hidden="true" style="width:52px;height:52px;border:var(--line);border-radius:16px;display:grid;place-items:center;font-size:26px;background:{{ category.color }}">{{ category.glyph }}</span>
+        <span aria-hidden="true" style="width:52px;height:52px;border:var(--line);border-radius:16px;display:grid;place-items:center;background:{{ category.color }}">{% icon category.glyph 28 %}</span>
         <div style="flex:1;min-width:180px">
           <div class="hb-line__name">{{ category.name }}{% if category.name_ar %} · {{ category.name_ar }}{% endif %}</div>
           <div class="hb-small hb-muted">/c/{{ category.slug }}/ · {% count category.product_count "toy" %}</div>

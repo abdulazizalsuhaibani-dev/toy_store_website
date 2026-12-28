@@ -44,40 +44,36 @@ STRINGS = {
 
     # -- homepage --------------------------------------------------------
     "heroTitle1": ("Toys that get", "ألعاب لا تبقى"),
-    "heroTitle2": ("played with.", "في الصندوق."),
+    "heroTitle2": ("played with", "في الصندوق"),
     "heroBody": (
-        "Hand-picked, tested-by-actual-kids toys for ages 3 to 10. Sorted by age, so you never guess.",
-        "ألعاب مختارة بعناية وجرّبها أطفال حقيقيون، من 3 إلى 10 سنوات. مصنّفة بالعمر حتى لا تحتار.",
+        "Every toy is marked with the age it's made for, so you never have to guess.",
+        "كل لعبة عليها العمر المناسب لها، فلا داعي للتخمين.",
     ),
     "ctaShopAge": ("Shop by age", "تسوّق حسب العمر"),
     "ctaGift": ("Gift finder", "دليل الهدايا"),
-    "mascotHi": ("Hi, I'm Happy!", "مرحبًا، أنا هابي!"),
+    "mascotHi": ("Hi, I'm Happy", "مرحبًا، أنا هابي"),
     "catsTitle": ("Pick a playground", "اختر ساحة اللعب"),
     "seeAll": ("See all toys →", "شاهد كل الألعاب ←"),
     "catsSub": (
-        "Every category is filtered by age, so what you see fits your kid.",
-        "كل قسم مصنّف حسب العمر، فما تراه يناسب طفلك.",
+        "Every toy shows its age, and you can filter any shelf by it.",
+        "كل لعبة عليها عمرها، ويمكنك تصفية أي قسم حسب العمر.",
     ),
-    "featTitle": ("Flying off the shelves", "الأكثر طلبًا هذا الأسبوع"),
-    "trust1t": ("Age-checked, every toy", "عمر مناسب لكل لعبة، بعد مراجعة"),
+    "featTitle": ("Toys to start with", "ألعاب للبداية"),
+    "trust1t": ("Ages up front", "العمر واضح من البداية"),
     "trust1b": (
-        "Ranges come from the maker plus our own play-testing.",
-        "الأعمار من الشركة المصنّعة ومن تجاربنا في اللعب.",
+        "The age mark is on every toy before you open its page.",
+        "ترى العمر على كل لعبة قبل أن تفتح صفحتها.",
     ),
-    "trust2t": ("Safety on the label", "السلامة مكتوبة بوضوح"),
-    "trust2b": (
-        "Materials, choke-hazard notes and certifications on every page.",
-        "المواد وتحذيرات الأجزاء الصغيرة والشهادات في كل صفحة.",
-    ),
-    "trust3t": ("60-day returns", "إرجاع خلال 60 يومًا"),
+    "trust2t": ("Free gift wrap", "تغليف هدايا مجاني"),
+    "trust3t": ("Prices in your currency", "الأسعار بعملتك"),
     "trust3b": (
-        "Even if it's been opened. Kids change their minds.",
-        "حتى لو فُتحت العلبة. الأطفال يغيّرون رأيهم.",
+        "Riyals, dirhams, dinars or dollars. Switch at the top of the page.",
+        "ريال أو درهم أو دينار أو دولار. غيّرها من أعلى الصفحة.",
     ),
-    "trust4t": ("Real humans", "بشر حقيقيون"),
+    "trust4t": ("Follow your order", "تابع طلبك"),
     "trust4b": (
-        "Call or chat 9–6, and a parent picks up.",
-        "اتصل أو راسلنا من 9 إلى 6، ويرد عليك أحد الآباء أو الأمهات في فريقنا.",
+        "Sign in to see every order and where it has got to.",
+        "سجّل الدخول لترى طلباتك وحالة كل منها.",
     ),
     "ages": ("Ages", "الأعمار"),
     "each": ("each", "للواحدة"),
@@ -93,7 +89,7 @@ STRINGS = {
     "add": ("Add", "أضف"),
 
     # -- detail ----------------------------------------------------------
-    "inStock": ("In stock · ships tomorrow", "متوفر · يُشحن غدًا"),
+    "inStock": ("In stock", "متوفر"),
     "outOfStock": ("Out of stock", "غير متوفر"),
     "onlyLeft": ("Only {n} left", "بقي {n} فقط"),
     "noReviews": ("No reviews yet", "لا توجد مراجعات بعد"),
@@ -114,33 +110,10 @@ STRINGS = {
         "Only {n} of “{name}” left. Nothing was charged; lower the quantity to continue.",
         "لم يتبقَّ من «{name}» سوى {n}. لم يُخصم أي مبلغ؛ خفّض الكمية للمتابعة.",
     ),
-    "ageRange": ("Age range", "الفئة العمرية"),
-    "years": ("years", "سنوات"),
     "pieces": ("Pieces", "القطع"),
     "playType": ("Play type", "نوع اللعب"),
-    "addToCart": ("Add to cart 🎉", "أضف إلى السلة 🎉"),
-    "detailNote": (
-        "Free gift wrap at checkout · 60-day returns, even opened",
-        "تغليف هدايا مجاني عند الدفع · إرجاع 60 يومًا حتى بعد الفتح",
-    ),
-    "grownups": ("For grown-ups", "للكبار"),
-    "materials": ("Materials", "المواد"),
-    "materialsV": (
-        "FSC-certified beech, water-based non-toxic paint",
-        "خشب زان معتمد FSC، دهان مائي غير سام",
-    ),
-    "safety": ("Safety", "السلامة"),
-    "safetyV": (
-        "EN71 & ASTM F963 tested. No small parts under 3.",
-        "مُختبرة وفق EN71 و ASTM F963. لا أجزاء صغيرة لمن هم أقل من 3 سنوات.",
-    ),
-    "care": ("Care", "العناية"),
-    "careV": (
-        "Wipe with a damp cloth. Not dishwasher safe.",
-        "تُنظَّف بقطعة قماش مبللة. غير مناسبة لغسالة الأطباق.",
-    ),
-    "boxSize": ("Box size", "مقاس العلبة"),
-    "boxSizeV": ("32 × 24 × 12 cm, 1.4 kg", "32 × 24 × 12 سم، 1.4 كجم"),
+    "addToCart": ("Add to cart", "أضف إلى السلة"),
+    "detailNote": ("Free gift wrap at checkout", "تغليف هدايا مجاني عند الدفع"),
     "relatedTitle": ("Plays well with", "ألعاب تكمّلها"),
     "quantity": ("Quantity", "الكمية"),
 
@@ -153,7 +126,7 @@ STRINGS = {
     "step3": ("3 Payment", "3 الدفع"),
     "chev": ("›", "‹"),
     "remove": ("Remove", "إزالة"),
-    "wrapTitle": ("Wrap it up — free", "غلّفها كهدية — مجانًا"),
+    "wrapTitle": ("Wrap it for free", "غلّفها كهدية مجانًا"),
     "wrapBody": (
         "Stripy paper, ribbon, and a card you write at checkout.",
         "ورق مقلَّم وشريطة وبطاقة تكتبها عند الدفع.",
@@ -165,8 +138,7 @@ STRINGS = {
     "giftWrap": ("Gift wrap", "تغليف الهدية"),
     "total": ("Total", "الإجمالي"),
     "goCheckout": ("Go to checkout", "إتمام الشراء"),
-    "cartFoot1": ("Secure payment · 60-day returns", "دفع آمن · إرجاع 60 يومًا"),
-    "cartFoot2": ("Ships within one working day", "يُشحن خلال يوم عمل واحد"),
+    "cartFoot1": ("Demo shop, so nothing is charged", "متجر تجريبي، لن يُخصم أي مبلغ"),
     "emptyTitle": ("Nothing in the box yet", "الصندوق فارغ حتى الآن"),
     "emptyBody": ("Happy is a bit disappointed. Fix it?", "هابي حزين قليلاً. نصلح الأمر؟"),
     "emptyCta": ("Find some toys", "ابحث عن ألعاب"),
@@ -174,9 +146,10 @@ STRINGS = {
 
     # -- search ----------------------------------------------------------
     "searchTitle": ("What are we looking for?", "عن أي لعبة نبحث؟"),
-    "searchPh": ("Try “blocks”, “kite”, “bear”…", "جرّب «مكعبات»، «طائرة ورقية»، «دبدوب»…"),
-    "popular": ("Popular", "الأكثر شعبية"),
-    # Single words, split on spaces; each must match a toy name in its language.
+    "searchPh": ("Toy name", "اسم اللعبة"),
+    "tryWord": ("Try", "جرّب"),
+    "popular": ("Featured", "المختارة"),
+    # Single words, split on spaces. Only those that find a toy are shown.
     "searchSuggestions": ("blocks kite bear marble robot", "مكعبات طائرة دبدوب رخام روبوت"),
     "narrow": ("Narrow it down", "ضيّق النتائج"),
     "category": ("Category", "القسم"),
@@ -206,7 +179,7 @@ STRINGS = {
     "cityPh": ("Riyadh", "الرياض"),
     "postcode": ("Postcode", "الرمز البريدي"),
     "howFast": ("How fast?", "ما سرعة التوصيل؟"),
-    "giftTitle": ("Gift wrap and a card — free", "تغليف وبطاقة — مجانًا"),
+    "giftTitle": ("Free gift wrap and a card", "تغليف وبطاقة مجانًا"),
     "giftNote": ("Message on the card", "رسالة البطاقة"),
     "giftPh": (
         "Happy birthday, Noor! Build something enormous. — Auntie Sam",
@@ -217,16 +190,14 @@ STRINGS = {
     "expiry": ("Expiry", "تاريخ الانتهاء"),
     "cvc": ("CVC", "CVC"),
     "placeOrder": ("Place order", "تأكيد الطلب"),
-    "coFoot1": ("No charge until it ships · 60-day returns", "لا خصم قبل الشحن · إرجاع 60 يومًا"),
-    "coFoot2": ("You can edit the gift note after ordering", "يمكنك تعديل بطاقة الهدية بعد الطلب"),
     "demoPayNote": (
-        "Demo shop — no card is charged and no card details are stored.",
-        "متجر تجريبي — لا يتم خصم أي مبلغ ولا تُحفظ بيانات البطاقة.",
+        "Demo shop: no card is charged and no card details are stored.",
+        "متجر تجريبي: لا يتم خصم أي مبلغ ولا تُحفظ بيانات البطاقة.",
     ),
     "inTheBox": ("in the box", "في الصندوق"),
 
     # -- order placed ----------------------------------------------------
-    "thanksTitle": ("Order placed — Happy is packing it now 📦", "وصلنا طلبك — هابي يجهّزه الآن 📦"),
+    "thanksTitle": ("Order placed, and Happy is packing it", "وصلنا طلبك، وهابي يجهّزه الآن"),
     "thanksBody": (
         "We've emailed nothing, because this is a demo. Your reference is below.",
         "لم نرسل أي بريد لأن هذا متجر تجريبي. رقم طلبك بالأسفل.",
@@ -275,10 +246,12 @@ STRINGS = {
     "signUp": ("Sign up", "إنشاء حساب"),
     "needAccount": ("Need an account?", "ليس لديك حساب؟"),
     "haveAccount": ("Already have an account?", "لديك حساب؟"),
-    "welcomeBack": ("Welcome back", "أهلًا بعودتك"),
     "joinUs": ("Join the toy box", "انضم إلى صندوق الألعاب"),
-    "joinUsBody": ("Save your address and track every order.", "احفظ عنوانك وتابع كل طلباتك."),
-    "registerDone": ("You're in!", "تم تسجيلك!"),
+    "joinUsBody": (
+        "See every order and its status in one place.",
+        "اطّلع على كل طلباتك وحالتها في مكان واحد.",
+    ),
+    "registerDone": ("You're in", "تم تسجيلك"),
     "registerDoneBody": ("Your account is ready. Sign in and start shopping.", "حسابك جاهز. سجّل الدخول وابدأ التسوق."),
 
     # -- staff: the add-a-toy and category forms ----------------------------
@@ -295,6 +268,10 @@ STRINGS = {
     "fieldBlurbAr": ("Description in Arabic", "الوصف بالعربية"),
     "fieldAgeMin": ("Youngest age", "أصغر عمر"),
     "fieldAgeMax": ("Oldest age", "أكبر عمر"),
+    "fieldAgeMaxHelp": (
+        "Use the age printed on the box. If it only gives a youngest age, like 3+, leave this at 99.",
+        "استخدم العمر المطبوع على العلبة. إن كان عليها أصغر عمر فقط، مثل ‎3+‎، فاترك هذه الخانة على 99.",
+    ),
     "fieldBadge": ("Badge", "الشارة"),
     "noBadge": ("No badge", "بلا شارة"),
     "fieldCardColor": ("Card colour", "لون البطاقة"),
@@ -306,13 +283,14 @@ STRINGS = {
     "fieldQuantityHelp": ("How many are in stock.", "عدد القطع المتوفرة."),
     "fieldFeatured": ("Featured", "لعبة مميّزة"),
     "fieldFeaturedHelp": (
-        "Show this toy in the “Flying off the shelves” row on the homepage.",
-        "اعرض هذه اللعبة في صف «الأكثر طلبًا هذا الأسبوع» في الصفحة الرئيسية.",
+        "Show this toy in the “Toys to start with” row on the homepage.",
+        "اعرض هذه اللعبة في صف «ألعاب للبداية» في الصفحة الرئيسية.",
     ),
     "fieldSlug": ("Web address", "الرابط"),
     "fieldSlugHelp": ("Leave blank to use the name.", "اتركه فارغًا ليُبنى من الاسم."),
-    "fieldGlyph": ("Emoji", "الرمز التعبيري"),
-    "fieldGlyphHelp": ("Shown on the category card.", "يظهر على بطاقة القسم."),
+    "fieldGlyph": ("Icon", "الأيقونة"),
+    "noIcon": ("Toy box", "صندوق ألعاب"),
+    "fieldGlyphHelp": ("Shown on the category card.", "تظهر على بطاقة القسم."),
     "fieldColor": ("Colour", "اللون"),
 
     # -- staff: categories and orders ---------------------------------------

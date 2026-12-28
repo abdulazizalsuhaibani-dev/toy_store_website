@@ -4,14 +4,14 @@
 {% block title %}{{ t.cartTitle }}{% endblock %}
 
 {% block content %}
-<div class="hb-shell hb-shell--narrow" style="padding-top:34px">
+<div class="hb-shell hb-shell--narrow" style="padding-top:36px">
 
   <div class="hb-row" style="gap:16px;margin-bottom:6px">
-    <h1 style="font-size:clamp(34px,5vw,54px);letter-spacing:-1px">{{ t.cartTitle }}</h1>
-    <span class="hb-badge hb-badge--flat" style="background:var(--blue);font-size:17px;padding:6px 16px">{% count count "item" %}</span>
+    <h1 style="font-size:clamp(34px,5vw,54px)">{{ t.cartTitle }}</h1>
+    <span class="hb-badge hb-badge--flat" style="background:var(--blue)">{% count count "item" %}</span>
   </div>
 
-  <nav class="hb-steps" style="margin-bottom:26px" aria-label="{{ t.checkoutSteps }}">
+  <nav class="hb-steps" style="margin-bottom:28px" aria-label="{{ t.checkoutSteps }}">
     <span style="color:var(--ink)">{{ t.step1 }}</span><span>{{ t.chev }}</span>
     <span>{{ t.step2 }}</span><span>{{ t.chev }}</span>
     <span>{{ t.step3 }}</span>
@@ -27,7 +27,7 @@
             </a>
 
             <div style="flex:1;min-width:150px">
-              <a class="hb-line__name" href="{% url 'product' item.product.slug %}">{% label item.product %}</a>
+              <a class="hb-line__name" href="{% url 'product' item.product.slug %}"><bdi>{% label item.product %}</bdi></a>
               <div class="hb-small hb-muted" style="margin-top:4px">
                 {{ t.ages }} <span class="hb-keep-ltr">{{ item.product.age_label }}</span> · {% money item.product.pprice %} {{ t.each }}
               </div>
@@ -67,10 +67,10 @@
           {% csrf_token %}
           <button type="submit" class="hb-check {% if cart.gift_wrap %}is-on{% endif %}"
                   aria-pressed="{% if cart.gift_wrap %}true{% else %}false{% endif %}">
-            <span class="hb-check__mark" aria-hidden="true">{% if cart.gift_wrap %}✓{% endif %}</span>
+            <span class="hb-check__mark" aria-hidden="true">{% if cart.gift_wrap %}{% icon "check" 22 %}{% endif %}</span>
             <span>
               <span class="hb-display" style="font-size:21px;display:block">{{ t.wrapTitle }}</span>
-              <span style="font-size:15px;font-weight:600;color:#4a4356">{{ t.wrapBody }}</span>
+              <span style="font-size:15px;font-weight:600;color:var(--muted)">{{ t.wrapBody }}</span>
             </span>
           </button>
         </form>
@@ -79,7 +79,7 @@
       </div>
 
       <div class="hb-panel hb-panel--yellow hb-summary">
-        <h2 style="font-size:26px;margin-bottom:18px">{{ t.summary }}</h2>
+        <h2 style="font-size:26px;margin-bottom:20px">{{ t.summary }}</h2>
         <div class="hb-summary__rows">
           <div><span>{{ t.subtotal }}</span><span>{% money subtotal %}</span></div>
           <div><span>{{ t.shipping }}</span><span>{% if shipping %}{% money shipping %}{% else %}{{ t.free }}{% endif %}</span></div>
@@ -88,8 +88,8 @@
         <div class="hb-summary__total">
           <span>{{ t.total }}</span><span>{% money total %}</span>
         </div>
-        <a class="hb-btn hb-btn--primary hb-btn--block" style="font-size:25px;padding:18px" href="{% url 'checkout' %}">{{ t.goCheckout }}</a>
-        <p class="hb-small" style="text-align:center;margin:14px 0 0;color:#5c4a10;line-height:1.5">{{ t.cartFoot1 }}<br>{{ t.cartFoot2 }}</p>
+        <a class="hb-btn hb-btn--primary hb-btn--block hb-btn--lg" href="{% url 'checkout' %}">{{ t.goCheckout }}</a>
+        <p class="hb-small" style="text-align:center;margin:16px 0 0;color:#5c4a10;line-height:1.5">{{ t.cartFoot1 }}</p>
       </div>
     </div>
 

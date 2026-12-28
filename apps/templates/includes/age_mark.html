@@ -1,0 +1,6 @@
+{% load happybox %}
+{% comment %}
+  The age, printed the way a toy box prints it. The shop's signature detail:
+  on every card and product photo, always in the same corner. Expects `toy`.
+{% endcomment %}
+<span class="hb-age {{ mark_class }}"><span class="hb-sr">{{ t.ages }}</span> <span class="hb-keep-ltr">{{ toy.age_label }}</span></span>

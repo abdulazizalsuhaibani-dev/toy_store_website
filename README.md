@@ -109,7 +109,7 @@ media/               uploaded product images (local development)
 
 | Model | What it holds |
 |---|---|
-| `Category` | A shelf: name (+ Arabic), slug, colour, glyph, blurb. Replaced the free-text `Product.pcategory` string. |
+| `Category` | A shelf: name (+ Arabic), slug, colour, icon (`glyph`), blurb. Replaced the free-text `Product.pcategory` string. |
 | `Product` | `pname`/`pimage`/`pprice` keep their original names; plus Arabic name and blurb, age range, badge, pieces, play type, rating, review count, card colour, stock and featured flags. |
 | `Currency` | The design's seven currencies. `rate` is units per USD; exactly one row is `is_base`, and that is the currency `Product.pprice` is stored in (SAR). |
 | `DeliveryOption` | The checkout's three delivery speeds, with a free-over threshold. |

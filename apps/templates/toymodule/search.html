@@ -6,8 +6,8 @@
 {% block content %}
 
 <section style="background:var(--green);border-bottom:var(--line)">
-  <div class="hb-shell" style="padding:32px 24px 34px">
-    <h1 style="font-size:clamp(30px,4.5vw,48px);margin:0 0 18px;letter-spacing:-1px">{{ t.searchTitle }}</h1>
+  <div class="hb-shell" style="padding:32px 24px 36px">
+    <h1 style="font-size:clamp(30px,4.5vw,48px);margin:0 0 20px">{{ t.searchTitle }}</h1>
 
     {% comment %}
       GET, so a result page is a URL somebody can bookmark or share. The
@@ -30,13 +30,15 @@
       </div>
     </form>
 
-    <div class="hb-row" style="gap:9px;margin-top:16px">
-      <span class="hb-eyebrow" style="color:#1f5c48">{{ t.popular }}</span>
+    {% if suggestions %}
+    <div class="hb-row" style="gap:8px;margin-top:16px">
+      <span class="hb-eyebrow" style="color:var(--ink)">{{ t.tryWord }}</span>
       {% for s in suggestions %}
         <a class="hb-pill hb-pill--sm" style="background:rgba(255,255,255,.75)"
            href="{% querystring request q=s %}">{{ s }}</a>
       {% endfor %}
     </div>
+    {% endif %}
   </div>
 </section>
 
@@ -46,7 +48,7 @@
     <h2 style="font-size:24px">{{ t.narrow }}</h2>
 
     <div>
-      <div class="hb-eyebrow" style="margin-bottom:10px">{{ t.ageLabel }}</div>
+      <div class="hb-eyebrow" style="margin-bottom:12px">{{ t.ageLabel }}</div>
       <div class="hb-row" style="gap:8px">
         {% for band in age_bands %}
           <a class="hb-pill hb-pill--sm {% if band.selected %}is-on{% endif %}"
@@ -56,14 +58,14 @@
     </div>
 
     <div>
-      <div class="hb-eyebrow" style="margin-bottom:10px">{{ t.category }}</div>
+      <div class="hb-eyebrow" style="margin-bottom:12px">{{ t.category }}</div>
       <div style="display:grid;gap:8px">
-        <a href="{% querystring request cat='' %}" style="display:flex;align-items:center;gap:11px;font-size:16px;font-weight:700;color:var(--ink)">
+        <a href="{% querystring request cat='' %}" style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink)">
           <span style="width:24px;height:24px;border:var(--line);border-radius:999px;flex-shrink:0;background:{% if not cat %}var(--red){% else %}#fff{% endif %}"></span>
           {{ t.all }}
         </a>
         {% for c in categories %}
-          <a href="{% querystring request cat=c.slug %}" style="display:flex;align-items:center;gap:11px;font-size:16px;font-weight:700;color:var(--ink)">
+          <a href="{% querystring request cat=c.slug %}" style="display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:var(--ink)">
             <span style="width:24px;height:24px;border:var(--line);border-radius:999px;flex-shrink:0;background:{% if cat == c.slug %}var(--red){% else %}#fff{% endif %}"></span>
             {% label c %}
           </a>
@@ -72,7 +74,7 @@
     </div>
 
     <div>
-      <div class="hb-eyebrow" style="margin-bottom:10px">{{ t.price }}</div>
+      <div class="hb-eyebrow" style="margin-bottom:12px">{{ t.price }}</div>
       <div class="hb-row" style="gap:8px">
         {% for band in price_bands %}
           <a class="hb-pill hb-pill--sm {% if band.selected %}is-on{% endif %}"
@@ -85,7 +87,7 @@
   </aside>
 
   <div>
-    <div class="hb-row" style="gap:14px;margin-bottom:18px">
+    <div class="hb-row" style="gap:16px;margin-bottom:20px">
       <h2 style="font-size:26px">
         {% count page_obj.paginator.count "toy" %}
       </h2>
@@ -99,7 +101,7 @@
 
     {% if products %}
       <div class="hb-grid" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">
-        {% for p in products %}{% include 'includes/product_card.html' with p=p media_height='170px' %}{% endfor %}
+        {% for p in products %}{% include 'includes/product_card.html' with p=p media_height='160px' %}{% endfor %}
       </div>
       {% include 'includes/pagination.html' %}
     {% else %}
