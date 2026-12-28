@@ -101,7 +101,7 @@
         <span class="hb-eyebrow">{{ t.crumbShop }}</span>
         {% for c in nav_categories %}
           <a class="hb-pill hb-pill--sm" style="background:{{ c.color }}"
-             href="{% url 'category' c.slug %}">{{ c.glyph }} {% label c %}</a>
+             href="{% url 'category' c.slug %}">{% icon c.glyph 18 %} {% label c %}</a>
         {% endfor %}
       </div>
     </div>

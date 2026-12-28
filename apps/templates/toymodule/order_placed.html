@@ -4,21 +4,21 @@
 {% block title %}{{ t.reference }} {{ order.reference }}{% endblock %}
 
 {% block content %}
-<div class="hb-shell hb-shell--narrow" style="padding-top:34px">
+<div class="hb-shell hb-shell--narrow" style="padding-top:36px">
 
   <div class="hb-panel hb-panel--tall" style="text-align:center;background:var(--green-soft)">
     <div style="display:flex;justify-content:center">
       {% include 'includes/mascot.html' with mascot_width='180px' %}
     </div>
-    <h1 style="font-size:clamp(28px,4vw,40px);margin:18px 0 10px">{{ t.thanksTitle }}</h1>
-    <p class="hb-muted" style="font-size:17px;margin:0 0 22px">{{ t.thanksBody }}</p>
+    <h1 style="font-size:clamp(28px,4vw,40px);margin:20px 0 12px">{{ t.thanksTitle }}</h1>
+    <p class="hb-muted" style="font-size:17px;margin:0 0 24px">{{ t.thanksBody }}</p>
     <div class="hb-eyebrow">{{ t.reference }}</div>
     <div class="hb-display hb-keep-ltr" style="font-size:38px;letter-spacing:2px">{{ order.reference }}</div>
-    <p style="margin:14px 0 0"><span class="hb-eyebrow">{{ t.orderStatus }}</span>
+    <p style="margin:16px 0 0"><span class="hb-eyebrow">{{ t.orderStatus }}</span>
       <span class="hb-pill hb-pill--sm">{% status_label order %}</span></p>
   </div>
 
-  <div class="hb-grid hb-grid--split" style="margin-top:30px">
+  <div class="hb-grid hb-grid--split" style="margin-top:32px">
     <section class="hb-panel">
       <h2 class="hb-panel-title">{{ t.deliveringTo }}</h2>
       <address style="font-style:normal;font-size:17px;font-weight:700;line-height:1.6">
@@ -38,9 +38,9 @@
 
     <section class="hb-panel hb-panel--yellow">
       <h2 style="font-size:24px;margin-bottom:16px">{{ t.summary }}</h2>
-      <div style="display:grid;gap:10px;padding-bottom:16px;border-bottom:var(--line)">
+      <div style="display:grid;gap:12px;padding-bottom:16px;border-bottom:var(--line)">
         {% for item in order.items.all %}
-          <div style="display:flex;gap:11px;font-size:15px;font-weight:700">
+          <div style="display:flex;gap:12px;font-size:15px;font-weight:700">
             <span style="flex:1;min-width:0">{{ item.quantity }} × {{ item.product_name }}</span>
             <span>{% money_in order.currency_code item.line_total %}</span>
           </div>

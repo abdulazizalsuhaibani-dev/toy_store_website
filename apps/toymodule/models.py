@@ -27,6 +27,8 @@ from django.utils.text import slugify
 MAX_CART_QUANTITY = 99
 # At or below this many, the shop tells the shopper how few are left.
 LOW_STOCK = 5
+# `Product.age_max` when the box gives only a youngest age: "3+", not "3–10".
+AGE_OPEN = 99
 
 
 class Category(models.Model):
@@ -40,6 +42,29 @@ class Category(models.Model):
     introduced this model keyed off exactly those values.
     """
 
+    class Icon(models.TextChoices):
+        """Names in `icons.ICONS`."""
+
+        BLOCKS = "blocks", "Blocks"
+        CAR = "car", "Car"
+        BEAR = "bear", "Bear"
+        KITE = "kite", "Kite"
+        PUZZLE = "puzzle", "Puzzle"
+        BALL = "ball", "Ball"
+        TRAIN = "train", "Train"
+        CRAYON = "crayon", "Crayon"
+
+    ICON_AR = {
+        Icon.BLOCKS: "مكعبات",
+        Icon.CAR: "سيارة",
+        Icon.BEAR: "دبدوب",
+        Icon.KITE: "طائرة ورقية",
+        Icon.PUZZLE: "أحجية",
+        Icon.BALL: "كرة",
+        Icon.TRAIN: "قطار",
+        Icon.CRAYON: "قلم تلوين",
+    }
+
     name = models.CharField(max_length=60, unique=True)
     name_ar = models.CharField(max_length=60, blank=True)
     slug = models.SlugField(max_length=70, unique=True)
@@ -48,7 +73,7 @@ class Category(models.Model):
     # Card background on the homepage "Pick a playground" grid. Hex, because
     # the design's palette is per-category and not derivable from anything.
     color = models.CharField(max_length=7, default="#FFC93C")
-    glyph = models.CharField(max_length=8, blank=True, help_text="Emoji shown on the category card.")
+    glyph = models.CharField(max_length=8, blank=True, choices=Icon.choices, help_text="Icon shown on the category card.")
     sort_order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -173,9 +198,9 @@ class Product(models.Model):
 
     class Badge(models.TextChoices):
         NONE = "", "No badge"
-        NEW = "new", "New!"
-        BEST_SELLER = "best", "Best Seller!"
-        TOP_RATED = "top", "Top Rated"
+        NEW = "new", "New"
+        BEST_SELLER = "best", "Best seller"
+        TOP_RATED = "top", "Top rated"
 
     class PlayType(models.TextChoices):
         SOLO = "solo", "Solo"
@@ -186,7 +211,7 @@ class Product(models.Model):
     # rather than a column — a shop owner picking a badge should not also have
     # to pick a colour that the palette already decided.
     BADGE_COLORS = {Badge.NEW: "#FFC93C", Badge.BEST_SELLER: "#FF74B8", Badge.TOP_RATED: "#3FD1A0"}
-    BADGE_AR = {Badge.NEW: "جديد!", Badge.BEST_SELLER: "الأكثر مبيعًا!", Badge.TOP_RATED: "الأعلى تقييمًا"}
+    BADGE_AR = {Badge.NEW: "جديد", Badge.BEST_SELLER: "الأكثر مبيعًا", Badge.TOP_RATED: "الأعلى تقييمًا"}
     PLAY_AR = {PlayType.SOLO: "لعب فردي", PlayType.CUDDLE: "للعناق", PlayType.TOGETHER: "لعب جماعي"}
 
     pname = models.CharField(max_length=100)
@@ -207,7 +232,8 @@ class Product(models.Model):
     # Two integers instead, so the filter bands can contain a range rather
     # than string-compare it, and so "ages 4+" is expressible later.
     age_min = models.PositiveSmallIntegerField(default=3)
-    age_max = models.PositiveSmallIntegerField(default=10)
+    # AGE_OPEN means no upper limit, which is all most boxes say.
+    age_max = models.PositiveSmallIntegerField(default=AGE_OPEN)
 
     badge = models.CharField(max_length=8, choices=Badge.choices, blank=True, default=Badge.NONE)
     pieces = models.PositiveIntegerField(default=1)
@@ -226,7 +252,7 @@ class Product(models.Model):
     # source of truth; the cart and checkout both enforce it.
     quantity = models.PositiveIntegerField(default=10, help_text="How many are in stock.")
     is_featured = models.BooleanField(
-        default=False, help_text="Shown in the homepage 'Flying off the shelves' row."
+        default=False, help_text="Shown in the homepage 'Toys to start with' row."
     )
     created_at = models.DateTimeField(auto_now_add=True, null=True)
 
@@ -268,6 +294,9 @@ class Product(models.Model):
 
     @property
     def age_label(self):
+        """The age as a toy box prints it: "3+", or "2–6" when there is a limit."""
+        if self.age_max >= AGE_OPEN:
+            return f"{self.age_min}+"
         return f"{self.age_min}–{self.age_max}"
 
     @property

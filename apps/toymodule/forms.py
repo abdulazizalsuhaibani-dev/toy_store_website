@@ -121,6 +121,7 @@ class AddProductForm(StorefrontForm, ModelForm):
         "is_featured": "fieldFeatured",
     }
     copy_help = {
+        "age_max": "fieldAgeMaxHelp",
         "card_color": "fieldCardColorHelp",
         "quantity": "fieldQuantityHelp",
         "is_featured": "fieldFeaturedHelp",
@@ -255,6 +256,13 @@ class CategoryForm(StorefrontForm, ModelForm):
         model = Category
         fields = ["name", "name_ar", "slug", "blurb", "blurb_ar", "glyph", "color"]
         widgets = {"color": TextInput(attrs={"type": "color"})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["glyph"].choices = [
+            (value, Category.ICON_AR.get(value, text) if self.lang == "ar" else text) if value else ("", self.t["noIcon"])
+            for value, text in self.fields["glyph"].choices
+        ]
 
     def clean_color(self):
         color = self.cleaned_data["color"]

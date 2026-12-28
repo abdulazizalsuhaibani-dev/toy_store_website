@@ -5,7 +5,7 @@
   is only one page.
 {% endcomment %}
 {% if page_obj.paginator.num_pages > 1 %}
-  <nav class="hb-row" style="justify-content:center;gap:8px;margin-top:34px" aria-label="{{ t.pagination }}">
+  <nav class="hb-row" style="justify-content:center;gap:8px;margin-top:36px" aria-label="{{ t.pagination }}">
     {% if page_obj.has_previous %}
       <a class="hb-pill hb-pill--sm" rel="prev" href="{% querystring request page=page_obj.previous_page_number %}">{% if is_rtl %}›{% else %}‹{% endif %} {{ t.pagePrev }}</a>
     {% endif %}

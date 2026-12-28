@@ -20,9 +20,11 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils.html import escape
 
+from .icons import ICONS
 from .models import Category, Currency, DeliveryOption, Order, Product
 from .storefront import format_money
 from .strings import STRINGS, plural, translations
+from .templatetags.happybox import icon
 
 
 class CurrencyTests(TestCase):
@@ -488,7 +490,7 @@ class BaseCurrencyDerivedTests(TestCase):
 
     def test_hero_badge_hidden_when_nothing_ships_free(self):
         DeliveryOption.objects.update(free_over=None)
-        self.assertNotContains(self.client.get(reverse("index")), "🚚")
+        self.assertNotContains(self.client.get(reverse("index")), translations("en")["freeShipOver"])
 
     def test_price_bands_follow_the_base_currency(self):
         Currency.objects.filter(code="SAR").update(is_base=False)
@@ -543,7 +545,7 @@ class StaffTestCase(TestCase):
 
 class CategoryManagementTests(StaffTestCase):
     def data(self, **extra):
-        data = {"name": "Puzzles", "name_ar": "ألغاز", "slug": "", "blurb": "", "blurb_ar": "", "glyph": "🧩", "color": "#FFC93C"}
+        data = {"name": "Puzzles", "name_ar": "ألغاز", "slug": "", "blurb": "", "blurb_ar": "", "glyph": "puzzle", "color": "#FFC93C"}
         data.update(extra)
         return data
 
@@ -1245,6 +1247,7 @@ class ChromeCopyTests(CopyTestCase):
 
     def test_search_suggestions_are_arabic_words(self):
         self.arabic()
+        Product.objects.create(pname="Bumble Bear", pname_ar="الدبدوب بامبل", pprice=Decimal("10"))
         page = self.client.get(reverse("search"))
         self.assertContains(page, "دبدوب</a>")
         self.assertNotContains(page, ">bear<")
@@ -1336,3 +1339,67 @@ class StaffCopyTests(CopyTestCase, StaffTestCase):
         page = self.client.get(reverse("manage-order", args=[order.reference]))
         self.assertContains(page, "قيد الانتظار</option>")
         self.assertNotContains(page, ">Pending</option>")
+
+
+class AgeMarkTests(TestCase):
+    def toy(self, low, high):
+        return Product.objects.create(pname="Bus", pprice=Decimal("10"), age_min=low, age_max=high)
+
+    def test_open_ended_age_reads_like_a_toy_box(self):
+        self.assertEqual(self.toy(14, 99).age_label, "14+")
+        self.assertEqual(self.toy(2, 6).age_label, "2–6")
+
+    def test_new_toys_have_no_invented_upper_age(self):
+        self.assertEqual(Product.objects.create(pname="Top", pprice=Decimal("1")).age_label, "3+")
+
+    def test_mark_is_on_the_card_and_the_product_page(self):
+        toy = self.toy(14, 99)
+        for url in (reverse("shop"), reverse("product", args=[toy.slug])):
+            self.assertContains(self.client.get(url), '<span class="hb-keep-ltr">14+</span></span>')
+
+    def test_open_ended_toy_is_only_under_the_bands_it_reaches(self):
+        self.toy(14, 99)
+        self.assertContains(self.client.get(reverse("shop"), {"age": "9-up"}), "/toy/bus/")
+        self.assertNotContains(self.client.get(reverse("shop"), {"age": "6-8"}), "/toy/bus/")
+
+
+class NoSlopTests(CopyTestCase):
+    EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u26FF]")
+
+    def test_no_emoji_on_any_page(self):
+        toy = Product.objects.create(pname="Bus", pprice=Decimal("10"), category=Category.objects.first())
+        owner = User.objects.create_superuser("owner", password="not-a-real-password-123")
+        self.client.force_login(owner)
+        self.client.post(reverse("cart-add", args=[toy.pk]))
+        urls = [reverse(n) for n in ("index", "shop", "search", "cart", "checkout", "dashboard", "category-list", "category-create", "addProduct")]
+        for url in [*urls, reverse("product", args=[toy.slug])]:
+            with self.subTest(url=url):
+                self.assertIsNone(self.EMOJI.search(self.client.get(url).content.decode()))
+
+    def test_no_specs_the_shop_does_not_have(self):
+        toy = Product.objects.create(pname="Bus", pprice=Decimal("10"))
+        page = self.client.get(reverse("product", args=[toy.slug])).content.decode()
+        for claim in ("FSC", "EN71", "60-day", "ships tomorrow"):
+            self.assertNotIn(claim, page)
+
+    def test_suggestions_only_offer_words_that_find_a_toy(self):
+        self.assertEqual(self.client.get(reverse("search")).context["suggestions"], [])
+        Product.objects.create(pname="Box Kite", pprice=Decimal("10"))
+        self.assertEqual(self.client.get(reverse("search")).context["suggestions"], ["kite"])
+
+
+class IconTests(StaffTestCase):
+    def test_every_category_icon_is_drawn(self):
+        self.assertLessEqual({value for value in Category.Icon.values}, set(ICONS))
+        self.assertEqual(set(Category.ICON_AR), set(Category.Icon))
+
+    def test_seeded_categories_were_converted(self):
+        self.assertEqual(Category.objects.get(name="Outdoors").glyph, "kite")
+
+    def test_blank_icon_draws_the_toy_box(self):
+        self.assertIn(ICONS["box"], icon(""))
+
+    def test_form_lists_icons_in_arabic(self):
+        self.client.force_login(self.admin)
+        self.client.post(reverse("set-language"), {"lang": "ar"})
+        self.assertContains(self.client.get(reverse("category-create")), "طائرة ورقية</option>")

@@ -37,9 +37,9 @@
 
     <section class="hb-panel hb-panel--yellow">
       <h2 style="font-size:24px;margin-bottom:16px">{{ t.summary }}</h2>
-      <div style="display:grid;gap:10px;padding-bottom:16px;border-bottom:var(--line)">
+      <div style="display:grid;gap:12px;padding-bottom:16px;border-bottom:var(--line)">
         {% for item in order.items.all %}
-          <div style="display:flex;gap:11px;font-size:15px;font-weight:700">
+          <div style="display:flex;gap:12px;font-size:15px;font-weight:700">
             <span style="flex:1;min-width:0">{{ item.quantity }} × {{ item.product_name }}</span>
             <span>{% money_in order.currency_code item.line_total %}</span>
           </div>

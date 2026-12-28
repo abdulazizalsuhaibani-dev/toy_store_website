@@ -6,7 +6,6 @@
 {% block content %}
 
 <section class="hb-pagehead" style="background:{% if category %}{{ category.color }}{% else %}var(--yellow){% endif %}">
-  <span style="position:absolute;top:-40px;inset-inline-end:8%;width:160px;height:160px;border-radius:999px;background:rgba(255,255,255,.3)"></span>
   <div class="hb-shell hb-pagehead__inner">
     <nav class="hb-crumbs" aria-label="{{ t.breadcrumb }}">
       <a href="{% url 'index' %}">{{ t.navHome }}</a> /
@@ -20,15 +19,15 @@
   </div>
 </section>
 
-<div class="hb-shell" style="padding-top:26px">
-  <div class="hb-row" style="gap:10px;padding-bottom:22px;border-bottom:var(--line)">
+<div class="hb-shell" style="padding-top:28px">
+  <div class="hb-row" style="gap:12px;padding-bottom:24px;border-bottom:var(--line)">
     <span class="hb-display" style="font-size:18px;margin-inline-end:4px">{{ t.ageLabel }}</span>
     {% for band in age_bands %}
       <a class="hb-pill {% if band.selected %}is-on{% endif %}"
          href="{% querystring request age=band.key %}">{{ band.label }}</a>
     {% endfor %}
 
-    <div style="margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <div style="margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <span class="hb-small hb-muted">{{ page_obj.paginator.count }} {{ t.of }} {{ total }} {{ t.shownOf }}</span>
       {% for option in sort_options %}
         <a class="hb-pill hb-pill--sm {% if option.selected %}is-on{% endif %}"
@@ -38,10 +37,10 @@
   </div>
 </div>
 
-<section class="hb-shell" style="padding-top:26px">
+<section class="hb-shell" style="padding-top:28px">
   {% if products %}
-    <div class="hb-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px">
-      {% for p in products %}{% include 'includes/product_card.html' with p=p media_height='210px' %}{% endfor %}
+    <div class="hb-grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px">
+      {% for p in products %}{% include 'includes/product_card.html' with p=p media_height='200px' %}{% endfor %}
     </div>
     {% include 'includes/pagination.html' %}
   {% elif age or price or query %}

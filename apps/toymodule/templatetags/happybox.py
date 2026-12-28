@@ -10,8 +10,11 @@ repeating the same six lines.
 
 from django import template
 from django.utils import timezone
+from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 from .. import storefront
+from ..icons import FALLBACK, ICONS
 from ..models import Currency
 from ..strings import plural
 
@@ -112,6 +115,20 @@ def delivery_label(context, option):
 @register.simple_tag(takes_context=True)
 def delivery_note(context, option):
     return option.note_for(context.get("lang", "en")) if option is not None else ""
+
+
+@register.simple_tag
+def icon(name, size=24):
+    """A drawn icon: `{% icon "truck" %}`. Always decorative, never the only label.
+
+    An unknown or blank name draws the toy box, so a category without an icon
+    still has something on its card.
+    """
+    return format_html(
+        '<svg class="hb-icon" viewBox="0 0 24 24" width="{0}" height="{0}" aria-hidden="true" focusable="false">{1}</svg>',
+        size,
+        mark_safe(ICONS.get(name) or ICONS[FALLBACK]),  # our own constants, never user input
+    )
 
 
 @register.simple_tag

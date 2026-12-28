@@ -4,9 +4,9 @@
 {% block title %}{{ t.coTitle }}{% endblock %}
 
 {% block content %}
-<div class="hb-shell hb-shell--narrow" style="padding-top:34px">
+<div class="hb-shell hb-shell--narrow" style="padding-top:36px">
 
-  <h1 style="font-size:clamp(32px,4.5vw,50px);margin-bottom:14px;letter-spacing:-1px">{{ t.coTitle }}</h1>
+  <h1 style="font-size:clamp(32px,4.5vw,50px);margin-bottom:16px">{{ t.coTitle }}</h1>
 
   <nav class="hb-steps" style="margin-bottom:28px" aria-label="{{ t.checkoutSteps }}">
     <a href="{% url 'cart' %}" style="color:var(--muted)">{{ t.step1done }}</a>
@@ -26,7 +26,7 @@
 
         <section class="hb-panel">
           <h2 class="hb-panel-title">{{ t.whereTitle }}</h2>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px">
             <label class="hb-field">
               <span>{{ t.fullName }}</span>
               {{ form.full_name }}
@@ -79,7 +79,7 @@
         </section>
 
         <section class="hb-panel" style="background:{% if form.gift_wrap.value %}var(--green-soft){% else %}#fff{% endif %}">
-          <label class="form-check" style="margin-bottom:14px">
+          <label class="form-check" style="margin-bottom:16px">
             {{ form.gift_wrap }}
             <span class="hb-display" style="font-size:24px">{{ t.giftTitle }}</span>
           </label>
@@ -91,7 +91,7 @@
 
         <section class="hb-panel">
           <h2 class="hb-panel-title">{{ t.payment }}</h2>
-          <div class="hb-row" style="gap:10px;margin-bottom:16px">
+          <div class="hb-row" style="gap:12px;margin-bottom:16px">
             {% for value, display in payment_choices %}
               <label class="hb-pill" style="cursor:pointer">
                 <input type="radio" name="payment_method" value="{{ value }}"
@@ -107,7 +107,7 @@
             deliberately nameless: nothing here is posted, nothing is stored,
             and there is no payment processor behind this page.
           {% endcomment %}
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px">
             <label class="hb-field" style="grid-column:1/-1">
               <span>{{ t.cardNumber }}</span>
               <input type="text" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" disabled>
@@ -121,17 +121,17 @@
               <input type="text" autocomplete="off" placeholder="123" disabled>
             </label>
           </div>
-          <p class="hb-small hb-muted" style="margin:14px 0 0">{{ t.demoPayNote }}</p>
+          <p class="hb-small hb-muted" style="margin:16px 0 0">{{ t.demoPayNote }}</p>
         </section>
       </div>
 
       <aside class="hb-panel hb-panel--yellow hb-summary">
         <h2 style="font-size:26px;margin-bottom:16px">{% count count "toy" %} {{ t.inTheBox }}</h2>
-        <div style="display:grid;gap:10px;padding-bottom:16px;border-bottom:var(--line)">
+        <div style="display:grid;gap:12px;padding-bottom:16px;border-bottom:var(--line)">
           {% for item in items %}
-            <div style="display:flex;gap:11px;align-items:center;font-size:15px;font-weight:700">
-              <span style="width:34px;height:34px;border:var(--line);border-radius:11px;flex-shrink:0;background:{{ item.product.card_color }}"></span>
-              <span style="flex:1;min-width:0">{{ item.quantity }} × {% label item.product %}</span>
+            <div style="display:flex;gap:12px;align-items:center;font-size:15px;font-weight:700">
+              <span class="hb-line__thumb hb-line__thumb--sm" aria-hidden="true" style="background:{{ item.product.card_color }}">{% include 'includes/product_image.html' with product=item.product %}</span>
+              <span style="flex:1;min-width:0">{{ item.quantity }} × <bdi>{% label item.product %}</bdi></span>
               <span>{% money item.line_total %}</span>
             </div>
           {% endfor %}
@@ -147,8 +147,8 @@
         <div class="hb-summary__total">
           <span>{{ t.total }}</span><span data-summary="total">{% money total %}</span>
         </div>
-        <button type="submit" class="hb-btn hb-btn--primary hb-btn--block" style="font-size:24px;padding:18px">{{ t.placeOrder }}</button>
-        <p class="hb-small" style="text-align:center;margin:14px 0 0;color:#5c4a10;line-height:1.5">{{ t.coFoot1 }}<br>{{ t.coFoot2 }}</p>
+        <button type="submit" class="hb-btn hb-btn--primary hb-btn--block hb-btn--lg">{{ t.placeOrder }}</button>
+        <p class="hb-small" style="text-align:center;margin:16px 0 0;color:#5c4a10;line-height:1.5">{{ t.cartFoot1 }}</p>
       </aside>
     </div>
   </form>

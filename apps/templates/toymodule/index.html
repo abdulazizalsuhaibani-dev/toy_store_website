@@ -6,23 +6,14 @@
 {% block content %}
 
 <section class="hb-hero">
-  {# Clouds and sparkles. Purely atmosphere, so none of it is in the a11y tree. #}
-  <span class="hb-hero__blob hb-anim-float" style="top:40px;inset-inline-start:6%;width:120px;height:56px"></span>
-  <span class="hb-hero__blob" style="top:110px;inset-inline-end:12%;width:180px;height:74px;opacity:.75"></span>
-  <span class="hb-hero__blob" style="bottom:120px;inset-inline-start:44%;width:90px;height:44px;opacity:.6"></span>
-  <svg viewBox="0 0 24 24" class="hb-anim-spin" style="position:absolute;top:60px;inset-inline-end:32%;width:34px;height:34px"
-       fill="#FFC93C" aria-hidden="true"><path d="M12 2l2.6 6.6L21.5 9l-5 4.6L18 21l-6-3.4L6 21l1.5-7.4L2.5 9l6.9-.4z"/></svg>
-  <svg viewBox="0 0 24 24" style="position:absolute;top:34px;inset-inline-start:13%;width:24px;height:24px"
-       fill="#FF74B8" aria-hidden="true"><path d="M12 2l2.6 6.6L21.5 9l-5 4.6L18 21l-6-3.4L6 21l1.5-7.4L2.5 9l6.9-.4z"/></svg>
-
   <div class="hb-shell hb-hero__inner">
     <div>
-      {% if free_shipping_text %}<span class="hb-badge hb-badge--flat" style="margin-bottom:18px">{{ t.freeShipOver }} {{ free_shipping_text }} 🚚</span>{% endif %}
+      {% if free_shipping_text %}<span class="hb-badge hb-badge--flat" style="margin-bottom:20px">{{ t.freeShipOver }} {{ free_shipping_text }}</span>{% endif %}
       <h1 class="hb-hero__title">{{ t.heroTitle1 }}<br>{{ t.heroTitle2 }}</h1>
       <p class="hb-hero__body">{{ t.heroBody }}</p>
-      <div class="hb-row" style="gap:14px">
-        <a class="hb-btn hb-btn--primary" style="font-size:22px;padding:17px 34px" href="{% url 'shop' %}?age=3-5">{{ t.ctaShopAge }}</a>
-        <a class="hb-btn" style="font-size:22px;padding:17px 34px" href="{% url 'search' %}">{{ t.ctaGift }}</a>
+      <div class="hb-row" style="gap:16px">
+        <a class="hb-btn hb-btn--primary hb-btn--lg" href="{% url 'shop' %}?age=3-5">{{ t.ctaShopAge }}</a>
+        <a class="hb-btn hb-btn--lg" href="{% url 'search' %}">{{ t.ctaGift }}</a>
       </div>
     </div>
 
@@ -45,12 +36,12 @@
     <h2 style="font-size:clamp(30px,4vw,44px)">{{ t.catsTitle }}</h2>
     <a href="{% url 'shop' %}" style="font-family:var(--display);font-weight:700;font-size:18px;border-bottom:3px solid var(--yellow)">{{ t.seeAll }}</a>
   </div>
-  <p class="hb-muted" style="font-size:17px;margin:0 0 30px">{{ t.catsSub }}</p>
+  <p class="hb-muted" style="font-size:17px;margin:0 0 32px">{{ t.catsSub }}</p>
 
   <div class="hb-grid hb-grid--cats">
     {% for cat in categories %}
       <a class="hb-cat" href="{% url 'category' cat.slug %}" style="background:{{ cat.color }}">
-        <span class="hb-cat__glyph" aria-hidden="true">{{ cat.glyph }}</span>
+        <span class="hb-cat__glyph" aria-hidden="true">{% icon cat.glyph 28 %}</span>
         <span>
           <span class="hb-cat__name" style="display:block">{% label cat %}</span>
           <span class="hb-cat__meta">{% count cat.product_count "toy" %}</span>
@@ -62,10 +53,10 @@
 {% endif %}
 
 <section class="hb-shell hb-section">
-  <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:26px">{{ t.featTitle }}</h2>
+  <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:28px">{{ t.featTitle }}</h2>
   {% if featured %}
     <div class="hb-grid hb-grid--cards">
-      {% for p in featured %}{% include 'includes/product_card.html' with p=p media_height='190px' %}{% endfor %}
+      {% for p in featured %}{% include 'includes/product_card.html' with p=p media_height='200px' %}{% endfor %}
     </div>
   {% else %}
     {% include 'includes/empty_shelf.html' %}
@@ -75,7 +66,7 @@
 <section class="hb-shell hb-section">
   <div class="hb-trust">
     <div><div class="hb-trust__t">{{ t.trust1t }}</div><div class="hb-trust__b">{{ t.trust1b }}</div></div>
-    <div><div class="hb-trust__t">{{ t.trust2t }}</div><div class="hb-trust__b">{{ t.trust2b }}</div></div>
+    <div><div class="hb-trust__t">{{ t.trust2t }}</div><div class="hb-trust__b">{{ t.wrapBody }}</div></div>
     <div><div class="hb-trust__t">{{ t.trust3t }}</div><div class="hb-trust__b">{{ t.trust3b }}</div></div>
     <div><div class="hb-trust__t">{{ t.trust4t }}</div><div class="hb-trust__b">{{ t.trust4b }}</div></div>
   </div>
